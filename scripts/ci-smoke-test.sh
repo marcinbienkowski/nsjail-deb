@@ -81,9 +81,10 @@ run_test "traffic rule: IPv6 DROP on UDP/53" 137 \
 run_test "traffic rule: mixed IPv4/IPv6 rules" 137 \
 	"$NSJAIL --config $TESTS_DIR/traffic-mixed.cfg -Q -t 1 -- /bin/bash -c 'sleep 10'"
 
-# --- HOST_TO_GUEST inbound proxy (loopback only, no real IPv6 route needed) ---
+# --- HOST_TO_GUEST inbound proxy (loopback only, no real IPv6 route needed). The .cfg runs its
+# server as tests/nstun_host_to_guest_server.py, relative to the submodule root, hence --cwd. ---
 run_test "HOST_TO_GUEST proxy forwards IPv4 and IPv6 loopback traffic" 77 \
-	"{ $NSJAIL --config $TESTS_DIR/dns_http_host_to_guest.cfg -Q -t 3 & }; sleep 1; wget -4 -q -O /dev/null --timeout=5 http://127.0.0.1:8080/ && wget -6 -q -O /dev/null --timeout=5 http://[::1]:8080/ && exit 77"
+	"{ $NSJAIL --config $TESTS_DIR/dns_http_host_to_guest.cfg --cwd $REPO_ROOT/nsjail -Q -t 3 & }; sleep 1; wget -4 -q -O /dev/null --timeout=5 http://127.0.0.1:8080/ && wget -6 -q -O /dev/null --timeout=5 http://[::1]:8080/ && exit 77"
 
 # --- Mount/filesystem isolation (--experimental_mnt=old; =new fails whenever /tmp is
 # already a tmpfs, see ci-smoke-test-README.md) ---
