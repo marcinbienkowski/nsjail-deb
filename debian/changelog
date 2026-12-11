@@ -1,3 +1,9 @@
+nsjail (3.6+git20261209-1) unstable; urgency=medium
+
+  * Bump nsjail submodule to upstream commit d86985bd (20261209).
+
+ -- Marcin Bieńkowski <marcin.bienkowski@gmail.com>  Wed, 9 Dec 2026 12:47:46 +0100
+
 nsjail (3.6+git20261120-1) unstable; urgency=medium
 
   * Bump nsjail submodule to upstream commit ec259a3e (20261120).
